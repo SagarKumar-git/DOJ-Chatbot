@@ -1,0 +1,100 @@
+{
+  "name": "VideoConsultation",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User requesting consultation"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Name of the user"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email address of user"
+    },
+    "user_phone": {
+      "type": "string",
+      "description": "Phone number of user"
+    },
+    "consultation_type": {
+      "type": "string",
+      "enum": [
+        "legal_aid",
+        "case_guidance",
+        "document_review",
+        "general_inquiry"
+      ],
+      "description": "Type of consultation needed"
+    },
+    "preferred_language": {
+      "type": "string",
+      "enum": [
+        "english",
+        "hindi",
+        "tamil",
+        "telugu",
+        "bengali",
+        "marathi"
+      ]
+    },
+    "case_details": {
+      "type": "string",
+      "description": "Brief description of the case or query"
+    },
+    "requested_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Preferred date for consultation"
+    },
+    "requested_time": {
+      "type": "string",
+      "description": "Preferred time slot"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "scheduled",
+        "completed",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "scheduled_date_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Actual scheduled date and time"
+    },
+    "meeting_link": {
+      "type": "string",
+      "description": "Video meeting URL"
+    },
+    "meeting_password": {
+      "type": "string",
+      "description": "Meeting password if required"
+    },
+    "assigned_officer": {
+      "type": "string",
+      "description": "Name of assigned legal aid officer"
+    },
+    "document_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Uploaded documents for review"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Admin notes or consultation summary"
+    }
+  },
+  "required": [
+    "user_name",
+    "user_email",
+    "consultation_type",
+    "case_details"
+  ]
+}

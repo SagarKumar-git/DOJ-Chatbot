@@ -1,0 +1,74 @@
+{
+  "name": "Initiative",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Initiative name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly identifier"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description"
+    },
+    "detailed_content": {
+      "type": "string",
+      "description": "Full markdown content about the initiative"
+    },
+    "icon_name": {
+      "type": "string",
+      "description": "Lucide icon name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "technology",
+        "infrastructure",
+        "legal_aid",
+        "reform"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "planned"
+      ]
+    },
+    "launch_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Key metrics for the initiative"
+    },
+    "website_url": {
+      "type": "string",
+      "description": "Official website link"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title",
+    "slug",
+    "description"
+  ]
+}

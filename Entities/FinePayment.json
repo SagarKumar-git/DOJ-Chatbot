@@ -1,0 +1,76 @@
+{
+  "name": "FinePayment",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User making the payment"
+    },
+    "challan_number": {
+      "type": "string",
+      "description": "Traffic challan/fine number"
+    },
+    "vehicle_number": {
+      "type": "string",
+      "description": "Vehicle registration number"
+    },
+    "offense_type": {
+      "type": "string",
+      "description": "Type of traffic violation"
+    },
+    "offense_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of violation"
+    },
+    "offense_location": {
+      "type": "string",
+      "description": "Location where violation occurred"
+    },
+    "fine_amount": {
+      "type": "number",
+      "description": "Amount of fine"
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "completed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "card",
+        "upi",
+        "net_banking",
+        "wallet"
+      ]
+    },
+    "transaction_id": {
+      "type": "string",
+      "description": "Payment gateway transaction ID"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When payment was made"
+    },
+    "receipt_url": {
+      "type": "string",
+      "description": "URL to payment receipt"
+    },
+    "state": {
+      "type": "string",
+      "description": "State where violation occurred"
+    }
+  },
+  "required": [
+    "user_id",
+    "challan_number",
+    "fine_amount"
+  ]
+}

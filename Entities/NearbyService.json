@@ -1,0 +1,68 @@
+{
+  "name": "NearbyService",
+  "type": "object",
+  "properties": {
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "court",
+        "police_station",
+        "legal_aid_center",
+        "tele_law_center"
+      ],
+      "description": "Type of service"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the facility"
+    },
+    "address": {
+      "type": "string",
+      "description": "Full address"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "pincode": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "GPS latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "GPS longitude"
+    },
+    "contact_number": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "working_hours": {
+      "type": "string",
+      "description": "Office timings"
+    },
+    "services_offered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of services available"
+    },
+    "website_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "service_type",
+    "name",
+    "address",
+    "city",
+    "state"
+  ]
+}

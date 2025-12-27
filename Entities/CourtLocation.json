@@ -1,0 +1,146 @@
+{
+  "name": "CourtLocation",
+  "type": "object",
+  "properties": {
+    "court_name": {
+      "type": "string",
+      "description": "Official name of the court"
+    },
+    "court_type": {
+      "type": "string",
+      "enum": [
+        "supreme_court",
+        "high_court",
+        "district_court",
+        "sessions_court",
+        "magistrate_court",
+        "family_court",
+        "fast_track_court",
+        "pocso_court",
+        "special_court",
+        "taluka_court",
+        "civil_court",
+        "criminal_court"
+      ],
+      "description": "Type of court"
+    },
+    "state": {
+      "type": "string",
+      "description": "State name"
+    },
+    "district": {
+      "type": "string",
+      "description": "District name"
+    },
+    "taluka": {
+      "type": "string",
+      "description": "Taluka/Tehsil name"
+    },
+    "city": {
+      "type": "string",
+      "description": "City name"
+    },
+    "address": {
+      "type": "string",
+      "description": "Full address"
+    },
+    "pincode": {
+      "type": "string",
+      "description": "Postal code"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "GPS latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "GPS longitude"
+    },
+    "google_place_id": {
+      "type": "string",
+      "description": "Google Maps Place ID"
+    },
+    "contact_number": {
+      "type": "string",
+      "description": "Court contact number"
+    },
+    "email": {
+      "type": "string",
+      "description": "Court email"
+    },
+    "working_hours": {
+      "type": "string",
+      "description": "Court timings",
+      "default": "10:00 AM - 5:00 PM"
+    },
+    "website_url": {
+      "type": "string",
+      "description": "Official court website"
+    },
+    "judges_count": {
+      "type": "number",
+      "description": "Number of judges"
+    },
+    "verified_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "pending",
+        "needs_review"
+      ],
+      "default": "verified",
+      "description": "Data verification status"
+    },
+    "google_rating": {
+      "type": "number",
+      "description": "Google Maps rating"
+    },
+    "total_reviews": {
+      "type": "number",
+      "description": "Total Google reviews"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Court photos URLs"
+    },
+    "services_available": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services offered at this court"
+    },
+    "ecourts_code": {
+      "type": "string",
+      "description": "eCourts system code"
+    },
+    "establishment_year": {
+      "type": "number",
+      "description": "Year of establishment"
+    },
+    "accessibility_features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Wheelchair access, ramp, elevator etc"
+    },
+    "last_sync_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last Google API sync"
+    }
+  },
+  "required": [
+    "court_name",
+    "court_type",
+    "state",
+    "district",
+    "address",
+    "latitude",
+    "longitude"
+  ]
+}

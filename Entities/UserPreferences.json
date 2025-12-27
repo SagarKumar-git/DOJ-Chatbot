@@ -1,0 +1,52 @@
+{
+  "name": "UserPreferences",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to User entity"
+    },
+    "preferred_language": {
+      "type": "string",
+      "enum": [
+        "english",
+        "hindi",
+        "tamil",
+        "telugu",
+        "bengali",
+        "marathi"
+      ],
+      "default": "english",
+      "description": "User's preferred language for chatbot interaction"
+    },
+    "enable_voice": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable voice input/output in chatbot"
+    },
+    "notification_preferences": {
+      "type": "object",
+      "properties": {
+        "email_notifications": {
+          "type": "boolean",
+          "default": true
+        },
+        "sms_notifications": {
+          "type": "boolean",
+          "default": false
+        },
+        "case_updates": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "Phone number for SMS notifications"
+    }
+  },
+  "required": [
+    "user_id"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "APILog",
+  "type": "object",
+  "properties": {
+    "api_name": {
+      "type": "string",
+      "enum": [
+        "ecourts",
+        "njdg",
+        "data_gov",
+        "telelaw"
+      ],
+      "description": "Which API was called"
+    },
+    "endpoint": {
+      "type": "string",
+      "description": "API endpoint called"
+    },
+    "user_id": {
+      "type": "string",
+      "description": "User who triggered the API call"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "case_status",
+        "statistics",
+        "judge_data",
+        "consultation"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "error",
+        "timeout"
+      ],
+      "description": "Result of API call"
+    },
+    "response_time": {
+      "type": "number",
+      "description": "Response time in milliseconds"
+    },
+    "error_message": {
+      "type": "string",
+      "description": "Error details if failed"
+    }
+  },
+  "required": [
+    "api_name",
+    "status"
+  ]
+}

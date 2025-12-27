@@ -1,0 +1,64 @@
+{
+  "name": "FAQ",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "Frequently asked question"
+    },
+    "answer": {
+      "type": "string",
+      "description": "Detailed answer"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "case_filing",
+        "e_filing",
+        "legal_aid",
+        "tele_law",
+        "case_status",
+        "court_fees",
+        "general"
+      ]
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Keywords for search and matching"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "english",
+        "hindi",
+        "tamil",
+        "telugu",
+        "bengali",
+        "marathi"
+      ],
+      "default": "english"
+    },
+    "related_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "question",
+    "answer",
+    "category"
+  ]
+}

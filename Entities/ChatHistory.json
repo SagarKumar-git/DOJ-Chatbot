@@ -1,0 +1,40 @@
+{
+  "name": "ChatHistory",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User who had this conversation"
+    },
+    "conversation_id": {
+      "type": "string",
+      "description": "Base44 conversation ID"
+    },
+    "conversation_title": {
+      "type": "string",
+      "description": "Auto-generated title for the conversation"
+    },
+    "language": {
+      "type": "string",
+      "description": "Language used in conversation"
+    },
+    "message_count": {
+      "type": "number",
+      "description": "Number of messages in conversation"
+    },
+    "last_message": {
+      "type": "string",
+      "description": "Preview of last message"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tags for categorizing conversations (e.g., 'case-status', 'e-filing')"
+    }
+  },
+  "required": [
+    "conversation_id"
+  ]
+}

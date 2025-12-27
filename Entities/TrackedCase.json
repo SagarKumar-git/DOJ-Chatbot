@@ -1,0 +1,72 @@
+{
+  "name": "TrackedCase",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User tracking this case"
+    },
+    "cnr_number": {
+      "type": "string",
+      "description": "Case Number Record - unique 16-digit identifier"
+    },
+    "case_number": {
+      "type": "string",
+      "description": "Court case number"
+    },
+    "case_title": {
+      "type": "string",
+      "description": "Title/name of the case"
+    },
+    "court_name": {
+      "type": "string",
+      "description": "Name of the court"
+    },
+    "state": {
+      "type": "string",
+      "description": "State where case is filed"
+    },
+    "district": {
+      "type": "string",
+      "description": "District where case is filed"
+    },
+    "case_type": {
+      "type": "string",
+      "enum": [
+        "civil",
+        "criminal",
+        "family",
+        "writ",
+        "other"
+      ]
+    },
+    "filing_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when case was filed"
+    },
+    "current_status": {
+      "type": "string",
+      "description": "Current status of the case"
+    },
+    "next_hearing_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Next hearing date"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last time case status was updated"
+    },
+    "notify_on_update": {
+      "type": "boolean",
+      "default": true,
+      "description": "Send notification when case status changes"
+    }
+  },
+  "required": [
+    "user_id",
+    "cnr_number"
+  ]
+}

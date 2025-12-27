@@ -1,0 +1,56 @@
+{
+  "name": "AdminMessage",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User receiving the message"
+    },
+    "admin_id": {
+      "type": "string",
+      "description": "Admin sending the message"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "video_call",
+        "consultation_response"
+      ],
+      "description": "Type of communication"
+    },
+    "message_content": {
+      "type": "string",
+      "description": "Message text or call notes"
+    },
+    "related_consultation_id": {
+      "type": "string",
+      "description": "Link to video consultation if applicable"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sent",
+        "read",
+        "replied"
+      ],
+      "default": "sent"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    }
+  },
+  "required": [
+    "user_id",
+    "admin_id",
+    "message_type",
+    "message_content"
+  ]
+}
